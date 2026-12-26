@@ -1,0 +1,6 @@
+{
+  "name": "Movimento em Foco",
+  "description": "Produto educacional do ProEF para atividades e observação motora nas aulas de Educação Física, com foco em experiência do usuário e acessibilidade WCAG.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

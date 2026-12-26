@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-alt: #eef2f6;
+  --ink: #102030;
+  --muted: #455667;
+  --line: #cfd8e3;
+  --brand: #154a8a;
+  --brand-hover: #0e3668;
+  --brand-ink: #ffffff;
+  --accent: #f0b400;
+  --accent-ink: #102030;
+  --focus: #154a8a;
+
+  /* WCAG AA-safe semantic level colors on light background */
+  --lv-1: #b44112;
+  --lv-1-bg: #fdf1ec;
+  --lv-2: #8a5e00;
+  --lv-2-bg: #fbf6e6;
+  --lv-3: #0e7056;
+  --lv-3-bg: #e9f6f2;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  color-scheme: light;
+}
+
+:root.dark {
+  --bg: #0c141d;
+  --surface: #141f2c;
+  --surface-alt: #1a2838;
+  --ink: #edf2f7;
+  --muted: #a6b7c8;
+  --line: #293a4d;
+  --brand: #7db4f5;
+  --brand-hover: #a0c8f8;
+  --brand-ink: #08121d;
+  --accent: #f5c332;
+  --accent-ink: #0c141d;
+  --focus: #f5c332;
+
+  --lv-1: #f48b63;
+  --lv-1-bg: #2c1a15;
+  --lv-2: #f0c050;
+  --lv-2-bg: #2a2210;
+  --lv-3: #4fd1a5;
+  --lv-3-bg: #102620;
+  --danger: #f97066;
+  --danger-bg: #2f1515;
+  color-scheme: dark;
+}
+
+:root.high-contrast {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #f0f0f0;
+  --ink: #000000;
+  --muted: #1a1a1a;
+  --line: #000000;
+  --brand: #002e7a;
+  --brand-hover: #001f54;
+  --brand-ink: #ffffff;
+  --accent: #ffd000;
+  --accent-ink: #000000;
+  --focus: #000000;
+
+  --lv-1: #8c1d00;
+  --lv-1-bg: #ffe9e2;
+  --lv-2: #5c3c00;
+  --lv-2-bg: #fff3cc;
+  --lv-3: #004d34;
+  --lv-3-bg: #dcf7ed;
+  --danger: #8c0000;
+  --danger-bg: #ffe5e5;
+  color-scheme: light;
+}
+
+:root.high-contrast.dark {
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-alt: #181818;
+  --ink: #ffffff;
+  --muted: #e5e5e5;
+  --line: #ffffff;
+  --brand: #ffe100;
+  --brand-hover: #ffea4d;
+  --brand-ink: #000000;
+  --accent: #ffe100;
+  --accent-ink: #000000;
+  --focus: #ffe100;
+
+  --lv-1: #ff9c7a;
+  --lv-1-bg: #290e00;
+  --lv-2: #ffe100;
+  --lv-2-bg: #241f00;
+  --lv-3: #5effc2;
+  --lv-3-bg: #00291a;
+  --danger: #ff8080;
+  --danger-bg: #330000;
+  color-scheme: dark;
+}
+
+html {
+  font-size: var(--app-font-size, 16px);
+  scroll-padding-top: 72px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: var(--app-line-height, 1.55);
+  letter-spacing: var(--app-letter-spacing, 0em);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible keyboard focus rings everywhere (WCAG 2.2 Focus Appearance) */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion system setting or manual user toggle */
+:root.reduce-motion *,
+:root.reduce-motion *::before,
+:root.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast border clarity */
+:root.high-contrast .hc-border {
+  border-width: 2px;
+}
+
+/* Clean print layout for Lesson Plan (Plano de Aula) */
+@media print {
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .print-card {
+    break-inside: avoid;
+    border: 1px solid #333 !important;
+    box-shadow: none !important;
+  }
+}
